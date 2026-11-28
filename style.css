@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
 
 /* ============================================================
-   style.css — Biotrek. Спортивно-технологичная тема
+   style.css: Biotrek. Спортивно-технологичная тема
    по мотивам WHOOP и Garmin.
 
    Рецепт стиля:
@@ -52,7 +52,7 @@ html { scroll-behavior: smooth; }
 /* Тёмные фоны шапки, хиро и подвала растянуты псевдоэлементами
    далеко за края экрана. Без этой строки страницу можно было
    прокрутить вбок в пустоту. clip, а не hidden: hidden ломает
-   «липкую» шапку (position: sticky), а clip её не трогает. */
+   "липкую" шапку (position: sticky), а clip её не трогает. */
 html, body { overflow-x: clip; }
 
 body {
@@ -129,7 +129,7 @@ nav a {
 }
 nav a:hover { color: var(--accent); }
 
-/* Кнопка-«бургер»: три полоски. На компьютере её не видно,
+/* Кнопка-"бургер": три полоски. На компьютере её не видно,
    она появляется только на телефоне (см. блок ТЕЛЕФОН внизу). */
 .menu-btn {
   display: none;
@@ -169,7 +169,7 @@ nav a:hover { color: var(--accent); }
   position: absolute;
   inset: -80px -50vw 0;
   /* Три слоя, сверху вниз: голубое свечение справа, лёгкая дымка
-     слева внизу, а в основе — диагональный градиент из глубокого
+     слева внизу, а в основе: диагональный градиент из глубокого
      синего в более яркий. Движение цвета = ощущение технологичности. */
   background:
     radial-gradient(1100px 560px at 78% 6%, rgba(150, 215, 255, .45), transparent 65%),
@@ -237,7 +237,7 @@ nav a:hover { color: var(--accent); }
 }
 
 /* Круглое фото в оранжевом кольце прогресса, как на экране
-   «Сегодня» в приложении. --d — диаметр фото, от него считаются
+   "Сегодня" в приложении. --d: диаметр фото, от него считаются
    кольцо и кружки на его концах. */
 .hero-ring {
   --d: 500px;
@@ -352,7 +352,7 @@ nav a:hover { color: var(--accent); }
 .btn:active { transform: translateY(0); }
 .btn:disabled { opacity: .55; cursor: default; transform: none; box-shadow: none; }
 
-/* Контурная кнопка. На тёмном хиро — светлый контур. */
+/* Контурная кнопка. На тёмном хиро: светлый контур. */
 .btn-ghost {
   background: transparent;
   color: #fff;
@@ -537,11 +537,11 @@ td.phase {
   letter-spacing: -.02em;
 }
 .stat p { color: var(--muted); font-size: 15.5px; flex: 1; }
-/* Подзаголовок внутри секции (например «Почему датчик на холке») */
+/* Подзаголовок внутри секции (например "Почему датчик на холке") */
 .block-title { font-size: clamp(22px, 2.2vw, 28px); margin: 64px 0 12px; scroll-margin-top: 90px; }
 .card .src { display: inline-block; margin-top: 14px; }
 .placement figcaption a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; white-space: nowrap; }
-/* На странице для профессионалов цифры длиннее («Сотни $/случай»),
+/* На странице для профессионалов цифры длиннее ("Сотни $/случай"),
    поэтому шрифт чуть меньше и без переноса: каждая цифра в одну строку */
 #agro .stat .big { font-size: clamp(26px, 2.5vw, 34px); white-space: nowrap; }
 .stat .src, .card .src {
@@ -627,7 +627,7 @@ td.phase {
   margin-top: 48px;
 }
 
-/* Карточка «как в приложении» */
+/* Карточка "как в приложении" */
 .report {
   margin: 0;
   background: #fff;
@@ -680,7 +680,7 @@ td.phase {
   line-height: 1.5;
   color: #5b2f0f;
 }
-.report-alert::before {               /* значок «внимание» */
+.report-alert::before {               /* значок "внимание" */
   content: "!";
   position: absolute;
   left: 14px; top: 14px;
@@ -739,8 +739,8 @@ td.phase {
 .proto-video { grid-column: span 2; }
 .proto-video video { aspect-ratio: 16 / 9; }
 .proto-tall img { flex: 1 1 0; height: 0; min-height: 0; }
-/* height: 0 + flex: 1 значит «не задавай высоту ряда сама, растянись
-   на высоту, которую задало видео рядом» */
+/* height: 0 + flex: 1 значит "не задавай высоту ряда сама, растянись
+   на высоту, которую задало видео рядом" */
 .proto-small img { aspect-ratio: 4 / 3; }
 .proto figcaption { margin-top: 10px; font-size: 14px; color: var(--on-dark-mut); }
 
@@ -762,7 +762,7 @@ td.phase {
   display: block;
   background: #0d1a2b;
 }
-/* Чёрный корпус на светлой «подставке», иначе он теряется на синем */
+/* Чёрный корпус на светлой "подставке", иначе он теряется на синем */
 .device-stage {
   display: flex; align-items: center; justify-content: center;
   background: radial-gradient(circle at 50% 45%, #ffffff 0%, #e6edf5 55%, #c9d5e4 100%);
@@ -774,7 +774,7 @@ td.phase {
   .proto-oscar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 }
 
-/* Характеристики как «паспорт» устройства */
+/* Характеристики как "паспорт" устройства */
 .proto-specs {
   grid-column: span 2;
   display: grid;
@@ -1112,10 +1112,10 @@ footer::before {
 
 
 /* --- ПРИЛОЖЕНИЕ: ЭКРАНЫ ТЕЛЕФОНА ---------------------------- */
-/* Сверху «Итог дня»: текст и два телефона рядом (норма есть / нет).
+/* Сверху "Итог дня": текст и два телефона рядом (норма есть / нет).
    Ниже три основных экрана. Рамка телефона нарисована в CSS,
    внутри обычная картинка экрана 390×844 в двойном разрешении. */
-/* Подзаголовок под «Приложение»: крупнее лида, но тише заголовка */
+/* Подзаголовок под "Приложение": крупнее лида, но тише заголовка */
 .app-sub {
   font-family: 'Onest', 'Inter', sans-serif;
   font-size: clamp(20px, 2vw, 26px);
@@ -1190,7 +1190,7 @@ footer::before {
 .phone-zoom:focus-visible { outline: none; }
 .phone:has(.phone-zoom:focus-visible) { box-shadow: 0 0 0 3px var(--accent), 0 30px 60px rgba(0, 0, 0, .35); }
 
-/* Подсказка «листайте» видна только на телефоне (см. ниже) */
+/* Подсказка "листайте" видна только на телефоне (см. ниже) */
 .swipe-hint { display: none; }
 
 .phone-fig > figcaption { font-size: 14px; font-weight: 600; color: var(--on-dark); }
