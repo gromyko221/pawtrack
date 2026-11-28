@@ -48,6 +48,16 @@ if (yearSlot) {
    твоё сообщение. Человек остаётся у тебя.
    ------------------------------------------------------------ */
 
+// Язык страницы: на английской версии сообщения тоже по-английски.
+const isEn = document.documentElement.lang === "en";
+const t = isEn
+  ? { sending: "Sending…", ok: "Thank you! We got your request and will reply within two days.",
+      err: "Could not send. Please try again or email gromyko224@gmail.com.", send: "Send request",
+      open: "Open menu", close: "Close menu" }
+  : { sending: "Отправляем…", ok: "Спасибо! Заявка получена. Ответим в течение двух дней.",
+      err: "Не получилось отправить. Попробуйте ещё раз или напишите на gromyko224@gmail.com.", send: "Отправить заявку",
+      open: "Открыть меню", close: "Закрыть меню" };
+
 const form = document.querySelector("#lead-form");
 const status = document.querySelector("#form-status");
 
@@ -68,7 +78,7 @@ if (form) {
     // Блокируем кнопку, чтобы нетерпеливый посетитель
     // не отправил заявку пять раз подряд.
     button.disabled = true;
-    button.textContent = "Отправляем…";
+    button.textContent = t.sending;
 
     // try / catch — «попробуй сделать, а если сломается, поймай ошибку».
     // Сеть может отвалиться в любой момент, и без catch человек
@@ -92,8 +102,7 @@ if (form) {
         // а правило .hidden в style.css скрывает его.
         form.classList.add("hidden");
         status.className = "form-status ok";
-        status.textContent =
-          "Спасибо! Заявка получена. Ответим в течение двух дней.";
+        status.textContent = t.ok;
       } else {
         // Сервер ответил, но с ошибкой (например, форма отключена).
         throw new Error("Сервер вернул ошибку");
@@ -104,10 +113,9 @@ if (form) {
       // Обязательно возвращаем кнопку в рабочее состояние
       // и даём запасной способ связи — иначе заявка потеряна.
       status.className = "form-status err";
-      status.textContent =
-        "Не получилось отправить. Попробуйте ещё раз или напишите нам на почту.";
+      status.textContent = t.err;
       button.disabled = false;
-      button.textContent = "Отправить заявку";
+      button.textContent = t.send;
     }
   });
 }
@@ -134,7 +142,7 @@ if (header && menuButton) {
     // aria-expanded сообщает программам чтения с экрана,
     // открыто меню или нет
     menuButton.setAttribute("aria-expanded", open);
-    menuButton.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+    menuButton.setAttribute("aria-label", open ? t.close : t.open);
   }
 
   menuButton.addEventListener("click", function () {
