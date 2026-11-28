@@ -1236,3 +1236,7 @@ footer::before {
   }
   .phone:hover { transform: none; }
 }
+
+/* Наша команда: чуть больше воздуха между участниками */
+.perks.team li { margin-bottom: 20px; }
+.perks.team a { color: inherit; text-decoration: underline; }
