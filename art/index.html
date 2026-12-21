@@ -64,7 +64,9 @@
   .plate img{width:100%;height:auto}
   figcaption{display:flex;gap:12px;align-items:baseline}
   .num{font-variant-numeric:tabular-nums;font-size:.78rem;color:var(--slate);letter-spacing:.08em;padding-top:.28em;min-width:1.6em}
+  .cap-text{display:flex;flex-direction:column;gap:3px;min-width:0}
   .cap-title{font-family:var(--display);font-size:1.12rem;font-weight:400;line-height:1.35;text-wrap:balance}
+  .cap-medium{font-size:.82rem;color:var(--muted);line-height:1.4}
   .wide{grid-column:1/-1}
   @media (max-width:760px){.wide{grid-column:auto}}
 </style>
@@ -109,7 +111,7 @@
     <div class="plate"><button type="button" data-full="img/hydrangeas.jpg" data-title="Hydrangeas">
       <img src="img/hydrangeas.jpg" alt="Pencil study of two vessels and a hydrangea" width="1129" height="1600" loading="lazy" decoding="async">
     </button></div>
-    <figcaption><span class="num">06</span><span class="cap-title">Hydrangeas</span></figcaption>
+    <figcaption><span class="num">06</span><span class="cap-text"><span class="cap-title">Hydrangeas</span><span class="cap-medium">Observational drawing, graphite on paper</span></span></figcaption>
   </figure>
 
   <figure>
