@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ksenia Gromyko Paintings</title>
+<meta name="description" content="Painting portfolio of Ksenia Gromyko. Eight works: still life, a cat, a seascape and a pencil study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f4f2;
+    --ink:#1b1c1e;
+    --muted:#6d7076;
+    --rule:#dcdcd8;
+    --slate:#44586e;
+    --plate:#e7e7e3;
+    --display:"Spectral",Georgia,"Times New Roman",serif;
+    --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color-scheme:light;
+  }
+  :root:not([data-theme="light"]){}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#17181a; --ink:#e8e7e3; --muted:#9a9ea6; --rule:#2e3034;
+      --slate:#8fa8c0; --plate:#202225; color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#17181a; --ink:#e8e7e3; --muted:#9a9ea6; --rule:#2e3034;
+    --slate:#8fa8c0; --plate:#202225; color-scheme:dark;
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+</style>
+</head>
+<body>
+
+<style>
+  .masthead{max-width:1180px;margin:0 auto;padding:clamp(40px,7vw,88px) clamp(16px,4vw,40px) clamp(24px,4vw,44px)}
+  .masthead h1{font-family:var(--display);font-weight:300;font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+  .masthead .kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);margin:0 0 14px;font-weight:500}
+  .masthead p{max-width:62ch;color:var(--muted);margin:18px 0 0;font-size:1.02rem}
+  .masthead hr{border:0;border-top:1px solid var(--rule);margin:clamp(26px,4vw,44px) 0 0}
+</style>
+<header class="masthead">
+  <p class="kicker">Art portfolio</p>
+  <h1>Ksenia Gromyko</h1>
+  <hr>
+</header>
+
+<style>
+  .gallery{max-width:1180px;margin:0 auto;padding:clamp(28px,4vw,48px) clamp(16px,4vw,40px) 0;
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4.5vw,64px)}
+  @media (max-width:760px){.gallery{grid-template-columns:minmax(0,1fr)}}
+  figure{margin:0;display:flex;flex-direction:column;gap:14px}
+  .plate{background:var(--plate);padding:clamp(10px,1.6vw,20px);border:1px solid var(--rule);
+    display:flex;align-items:center;justify-content:center}
+  .plate button{all:unset;display:block;cursor:zoom-in;width:100%}
+  .plate button:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+  .plate img{width:100%;height:auto}
+  figcaption{display:flex;gap:12px;align-items:baseline}
+  .num{font-variant-numeric:tabular-nums;font-size:.78rem;color:var(--slate);letter-spacing:.08em;padding-top:.28em;min-width:1.6em}
+  .cap-title{font-family:var(--display);font-size:1.12rem;font-weight:400;line-height:1.35;text-wrap:balance}
+  .wide{grid-column:1/-1}
+  @media (max-width:760px){.wide{grid-column:auto}}
+</style>
+<main class="gallery" id="gallery">
+
+  <figure>
+    <div class="plate"><button type="button" data-full="img/coffee-pot-deer-skull.jpg" data-title="Coffee Pot and Deer Skull">
+      <img src="img/coffee-pot-deer-skull.jpg" alt="Silver coffee pot and deer skull with a green bottle and dried gypsophila" width="1079" height="1600" loading="eager" decoding="async">
+    </button></div>
+    <figcaption><span class="num">01</span><span class="cap-title">Coffee Pot and Deer Skull</span></figcaption>
+  </figure>
+
+  <figure>
+    <div class="plate"><button type="button" data-full="img/silver-pitcher.jpg" data-title="Silver Pitcher">
+      <img src="img/silver-pitcher.jpg" alt="Dark metal pitcher with a slice of melon and grapes" width="1216" height="1570" loading="lazy" decoding="async">
+    </button></div>
+    <figcaption><span class="num">02</span><span class="cap-title">Silver Pitcher</span></figcaption>
+  </figure>
+
+  <figure>
+    <div class="plate"><button type="button" data-full="img/rooster-blue-bottle.jpg" data-title="Rooster and Blue Bottle">
+      <img src="img/rooster-blue-bottle.jpg" alt="Blue bottle, white pot and candelabra in front of a painted rooster" width="1156" height="1600" loading="lazy" decoding="async">
+    </button></div>
+    <figcaption><span class="num">03</span><span class="cap-title">Rooster and Blue Bottle</span></figcaption>
+  </figure>
+
+  <figure>
+    <div class="plate"><button type="button" data-full="img/blue-jug-pear.jpg" data-title="Blue Jug and Pear">
+      <img src="img/blue-jug-pear.jpg" alt="Ornamented blue jug with a pear, an orange and a lilac mug" width="1176" height="1600" loading="lazy" decoding="async">
+    </button></div>
+    <figcaption><span class="num">04</span><span class="cap-title">Blue Jug and Pear</span></figcaption>
+  </figure>
+
+  <figure>
+    <div class="plate"><button type="button" data-full="img/teapot-cotton.jpg" data-title="Teapot and Cotton">
+      <img src="img/teapot-cotton.jpg" alt="Brown teapot and a bottle spilling cotton bolls" width="1337" height="1064" loading="lazy" decoding="async">
+    </button></div>
+    <figcaption><span class="num">05</span><span class="cap-title">Teapot and Cotton</span></figcaption>
+  </figure>
+
+  <figure>
+    <div class="plate"><button type="button" data-full="img/hydrangeas.jpg" data-title="Hydrangeas">
+      <img src="img/hydrangeas.jpg" alt="Pencil study of two vessels and a hydrangea" width="1129" height="1600" loading="lazy" decoding="async">
+    </button></div>
+    <figcaption><span class="num">06</span><span class="cap-title">Hydrangeas</span></figcaption>
+  </figure>
+
+  <figure>
+    <div class="plate"><button type="button" data-full="img/cat-glasses.jpg" data-title="Cat in Glasses">
+      <img src="img/cat-glasses.jpg" alt="Black cat wearing glasses" width="1027" height="1562" loading="lazy" decoding="async">
+    </button></div>
+    <figcaption><span class="num">07</span><span class="cap-title">Cat in Glasses</span></figcaption>
+  </figure>
+
+  <figure class="wide">
+    <div class="plate"><button type="button" data-full="img/evening-sea.jpg" data-title="Evening Sea">
+      <img src="img/evening-sea.jpg" alt="A wave breaking under a low pink and blue horizon" width="1398" height="931" loading="lazy" decoding="async">
+    </button></div>
+    <figcaption><span class="num">08</span><span class="cap-title">Evening Sea</span></figcaption>
+  </figure>
+
+</main>
+
+<style>
+  .colophon{max-width:1180px;margin:0 auto;padding:clamp(48px,7vw,96px) clamp(16px,4vw,40px) clamp(40px,6vw,72px)}
+  .colophon hr{border:0;border-top:1px solid var(--rule);margin:0 0 20px}
+  .colophon p{color:var(--muted);font-size:.9rem;margin:0}
+</style>
+<footer class="colophon">
+  <hr>
+  <p>Ksenia Gromyko &middot; Moscow</p>
+</footer>
+
+<style>
+  .viewer{position:fixed;inset:0;background:rgba(10,11,12,.94);display:none;z-index:50;
+    padding:clamp(12px,3vw,40px);overflow:auto}
+  .viewer[open]{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center}
+  .viewer img{max-width:100%;max-height:82vh;width:auto;height:auto;object-fit:contain;cursor:zoom-out}
+  .viewer p{color:#e9e8e4;font-family:var(--display);font-size:1.05rem;margin:0;text-align:center}
+  .viewer .close{position:fixed;top:14px;right:16px;background:none;border:1px solid rgba(233,232,228,.45);
+    color:#e9e8e4;font:inherit;font-size:.82rem;letter-spacing:.08em;padding:7px 14px;cursor:pointer;border-radius:2px}
+  .viewer .close:hover{border-color:#e9e8e4}
+  .viewer .close:focus-visible{outline:2px solid #e9e8e4;outline-offset:3px}
+</style>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Enlarged work">
+  <button type="button" class="close" id="viewerClose">Close</button>
+  <img id="viewerImg" src="" alt="">
+  <p id="viewerCap"></p>
+</div>
+
+<script>
+(function(){
+  var viewer=document.getElementById('viewer'),
+      vImg=document.getElementById('viewerImg'),
+      vCap=document.getElementById('viewerCap'),
+      vClose=document.getElementById('viewerClose'),
+      last=null;
+  function open(btn){
+    var img=btn.querySelector('img');
+    vImg.src=btn.getAttribute('data-full');
+    vImg.alt=img?img.alt:'';
+    vCap.textContent=btn.getAttribute('data-title');
+    viewer.setAttribute('open','');
+    last=btn; vClose.focus();
+  }
+  function close(){
+    viewer.removeAttribute('open'); vImg.src='';
+    if(last){last.focus(); last=null;}
+  }
+  document.getElementById('gallery').addEventListener('click',function(e){
+    var btn=e.target.closest('button[data-full]');
+    if(btn){e.preventDefault();open(btn);}
+  });
+  vClose.addEventListener('click',close);
+  viewer.addEventListener('click',function(e){ if(e.target!==vClose) close(); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&viewer.hasAttribute('open')) close();
+  });
+})();
+</script>
+
+</body>
+</html>
