@@ -1,542 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Biotrek: activity and health tracker for dogs</title>
-  <meta name="description" content="Biotrek: a wearable activity tracker for dogs. A personal activity baseline, early detection of changes and a clear report for the vet.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-
-  <!-- Превью ссылки в мессенджерах и соцсетях -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Biotrek">
-  <meta property="og:title" content="Biotrek: activity and health tracker for dogs">
-  <meta property="og:description" content="Biotrek: a wearable activity tracker for dogs. A personal activity baseline, early detection of changes and a clear report for the vet.">
-  <meta property="og:url" content="https://gromyko221.github.io/pawtrack/">
-  <link rel="alternate" hreflang="en" href="https://gromyko221.github.io/pawtrack/">
-  <link rel="alternate" hreflang="ru" href="https://gromyko221.github.io/pawtrack/ru.html">
-  <meta property="og:image" content="https://gromyko221.github.io/pawtrack/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Oscar, a golden retriever, in an armchair">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=20261128t">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biotrek: every dog has a pattern</title>
+<meta name="description" content="A collar sensor and an app. Biotrek learns how your dog usually moves and tells you when that changes.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Biotrek">
+<meta property="og:title" content="Biotrek: every dog has a pattern">
+<meta property="og:description" content="A collar sensor and an app. Biotrek learns how your dog usually moves and tells you when that changes.">
+<meta property="og:url" content="https://gromyko221.github.io/pawtrack/">
+<meta property="og:image" content="https://gromyko221.github.io/pawtrack/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oscar, a golden retriever, in an armchair">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://gromyko221.github.io/pawtrack/">
+<link rel="alternate" hreflang="ru" href="https://gromyko221.github.io/pawtrack/ru.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@600&family=Jost:wght@400;500;600&display=block">
+<link rel="stylesheet" href="site.css">
 </head>
-
 <body>
 
-  <div class="wrap">
-    <header>
-      <div class="logo">Biotrek</div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-      <nav id="site-nav">
-        <a href="#why">Why it matters</a>
-        <a href="#product">Product</a>
-        <a href="#norms">Activity norms</a>
-        <a href="#about">Team</a>
-        <a href="#contact">Contact</a>
-        <a class="lang-link" href="ru.html" lang="ru">Русский</a>
-      </nav>
-    </header>
+<!-- One continuous shot. js/site.js moves the collar as you scroll. -->
+<main class="run" id="run"><div class="stage" id="stage">
+  <canvas id="c" role="img" aria-label="A woven dog collar with the Biotrek sensor. As you scroll, the sensor comes apart and the collar unrolls into a chart of two weeks."></canvas>
+  <ol class="days" id="days"></ol>
+  <section class="sc" id="s-hero">
+    <nav><b>Biotrek</b><a href="#research">Research</a><a href="#team">Team</a><a class="k" href="ru.html" lang="ru">Русский</a><a class="k" href="#contact">Get in touch</a></nav>
+    <h1>Every dog has<br>a pattern.</h1>
+    <div class="pick" id="pick" role="group" aria-label="Choose a dog"></div>
+    <p class="what">A collar sensor and an app. Biotrek learns your dog’s pattern and tells you when it breaks.</p>
+  </section>
+  <section class="sc" id="s-parts"><h2>Made to feel<br>every step.</h2><div class="tag" data-part="front"><b>Closed case</b>Smooth, with nothing to catch on fur.<i></i></div><div class="tag" data-part="board"><b>Motion sensor</b>This tiny chip feels every step and tells a walk from a nap.<i></i></div><div class="tag" data-part="battery"><b>Battery</b>Rechargeable. The app shows how much is left.<i></i></div><div class="tag" data-part="back"><b>Strap mount</b>Fits a collar or a harness.<i></i></div></section>
+  <section class="sc" id="s-chart"><h2>One shape<br>is one day.</h2><p>The more <span data-name>Oscar</span> moved, the bigger it is. Ten usual days. Then four quiet ones.</p></section>
+  <section class="sc" id="s-alert"><h2>Then you<br>get a message.</h2><p>One quiet day is just a quiet day. Four in a row can be the first sign that something hurts.</p></section>
+  <section class="sc" id="s-vet"><h2>The vet sees<br>it too.</h2><p>When he slowed down, and by how much. You don’t have to remember it.</p></section>
+  <div id="phone"></div>
+</div></main>
+
+<section class="real">
+  <video src="oscar-beg.mp4" poster="poster-oscar-beg.jpg" autoplay muted loop playsinline aria-label="Oscar running with the sensor"></video>
+  <div class="t"><h2>Oscar already wears one.</h2><p>This is the working prototype: bigger and plainer than the planned design, but it counts real steps. Ten dogs of different breeds have tested it so far.</p></div>
+  <div class="two"><figure><img src="oscar-datchik.jpg" alt="Oscar with the prototype on his red collar" loading="lazy" style="object-position:45% 38%"></figure><figure class="box"><img src="prototip-final.webp" alt="The prototype: a black case with a switch" loading="lazy"></figure></div>
+</section>
+
+<section class="research" id="research">
+  <div class="in"><h2>A dog can’t say it hurts.</h2><p class="lead">He just moves a little less. It’s easy to call that laziness, and it can go on for weeks. Here is why it matters.</p></div>
+  <article class="fact"><canvas data-woven="+1.8 years" data-threads="#c9252c #fbf6ea #f0ac2b" role="img" aria-label="+1.8 years"></canvas><div class="in"><p class="lead">Labradors kept lean from puppyhood lived this much longer. Their chronic diseases also started about two years later.</p><a href="https://pubmed.ncbi.nlm.nih.gov/11991408/" target="_blank" rel="noopener">Kealy et al., JAVMA, 2002</a></div></article>
+  <article class="fact"><canvas data-woven="−2.5 years" data-threads="#14213d #fbf6ea #7fb0cf" role="img" aria-label="−2.5 years"></canvas><div class="in"><p class="lead">Extra weight can cost a dog up to this much of his life. The study covered more than 50,000 dogs of 12 breeds.</p><a href="https://onlinelibrary.wiley.com/doi/full/10.1111/jvim.15367" target="_blank" rel="noopener">Salt et al., J Vet Intern Med, 2019</a></div></article>
+  <article class="fact"><canvas data-woven="59%" data-threads="#17664a #f0ac2b #fbf6ea" role="img" aria-label="59%"></canvas><div class="in"><p class="lead">This many pet dogs weigh too much, according to a survey of vet clinics. Many of their owners don’t notice.</p><a href="https://www.petobesityprevention.org/" target="_blank" rel="noopener">Association for Pet Obesity Prevention, 2022</a></div></article>
+</section>
+
+<section class="much" id="norms"><div class="in">
+  <h2>A pug is not a husky.</h2><p class="lead">How long a healthy adult dog should move each day. The strap is as long as the day.</p>
+  <div class="rows">
+      <div class="rowm"><p><b>Large and active</b><span>Labrador, retriever, husky</span><span>90–120+ min</span></p><canvas data-breed="1" data-max="120" aria-hidden="true"></canvas></div>
+      <div class="rowm"><p><b>Medium</b><span>Beagle, cocker spaniel, sheltie</span><span>60–90 min</span></p><canvas data-breed="2" data-max="90" aria-hidden="true"></canvas></div>
+      <div class="rowm"><p><b>Small</b><span>Dachshund, shih tzu, Jack Russell</span><span>40–70 min</span></p><canvas data-breed="0" data-max="70" aria-hidden="true"></canvas></div>
+      <div class="rowm"><p><b>Toy</b><span>Chihuahua, Yorkie, toy terrier</span><span>30–60 min</span></p><canvas data-breed="4" data-max="60" aria-hidden="true"></canvas></div>
+      <div class="rowm"><p><b>Flat-faced</b><span>Pug, bulldog, Pekingese</span><span>30–45 min, in short walks</span></p><canvas data-breed="3" data-max="45" aria-hidden="true"></canvas></div>
+    <p class="scale"><span>0</span><span>30</span><span>60</span><span>90</span><span>120 min</span></p></div>
+  <p class="note">These are guidelines checked by a vet. Biotrek starts from them, then learns what’s normal for your dog. Dogs over 7 need a gentle 30–60 minutes. Puppies are different: about 5 minutes of walking per month of age, twice a day.</p>
+</div></section>
+
+<section class="price"><div class="in">
+  <h2>GPS collars tell you where he is.<br>Biotrek tells you how he is.</h2>
+  <p class="big">3,800 ₽</p>
+  <div class="cols"><p class="lead">The price we expect. There is no GPS inside, so there is no mobile plan and no subscription.</p><p><a class="btn" href="#contact">Get in touch</a></p></div>
+</div></section>
+
+<section class="team" id="team"><div class="in"><h2>Who makes it</h2><ul><li><h3>Ksenia Gromyko, founder</h3><p>Student at Letovo School, Moscow. Came up with Biotrek, designed the case and the mount, ran the market research and built the financial model.</p></li><li><h3>Engineer</h3><p>Built the board and wrote the firmware in Rust, including the step-counting algorithm. Tested it on 10 dogs.</p></li><li><h3>Veterinary advisor</h3><p>Checked the activity norms by size, age and breed.</p></li></ul></div></section>
+
+<section class="join" id="contact">
+  <div class="t">
+    <h2>Let’s talk.</h2>
+    <p class="lead">If you have a dog, a clinic, or a reason to believe in this, write to us. We reply within two days.</p>
+    <div id="form-status" class="form-status" role="status"></div>
+    <form id="lead-form" action="https://formspree.io/f/mljrwodj" method="POST">
+      <input type="hidden" name="_subject" value="New request from the Biotrek site (EN)">
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" aria-hidden="true">
+      <fieldset><legend>You are</legend><label><input type="radio" name="role" value="Investor / partner" checked><span>Investor / partner</span></label><label><input type="radio" name="role" value="Dog owner"><span>Dog owner</span></label><label><input type="radio" name="role" value="Veterinary clinic"><span>Veterinary clinic</span></label><label><input type="radio" name="role" value="Farm"><span>Farm</span></label></fieldset>
+      <p><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></p>
+      <p><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></p>
+      <p class="w"><label for="msg">Message</label><textarea id="msg" name="msg" rows="2"></textarea></p>
+      <div class="w send"><button class="btn" type="submit">Send request</button><a href="mailto:gromyko224@gmail.com">gromyko224@gmail.com</a></div>
+    </form>
   </div>
+  <img src="oscar-kreslo.jpg" width="1150" height="920" loading="lazy" alt="Oscar, a golden retriever, lies in an armchair and looks at you">
+</section>
 
-  <!-- ================= ПЕРВЫЙ ЭКРАН ================= -->
-  <div class="wrap">
-    <section class="hero">
-      <div class="hero-grid">
-      <div class="hero-text">
-      <span class="badge">Smart sensor + app</span>
-      <h1>Are you sure your dog moves enough<span class="q">?</span></h1>
-      <p class="lead">
-        Most owners say yes, and many are wrong. When a dog starts moving less,
-        it is often the first sign of illness, and without regular tracking
-        such changes are almost impossible to notice early.
-      </p>
-      <p class="lead hero-name">Biotrek follows your dog’s activity and tells you when something is off.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#contact">Join the pilot</a>
-        <a class="btn btn-ghost" href="#why">What the science says</a>
-      </div>
-      </div>
-      <!-- Фото в кольце прогресса: такое же кольцо, как на экране
-           "Сегодня" в приложении (9 840 из 12 000 шагов = 82%) -->
-      <figure class="hero-photo">
-        <div class="hero-ring">
-          <img src="oscar-krug.jpg" width="1000" height="1000"
-               alt="Oscar, a golden retriever, lying in an armchair and looking at the camera">
-          <span class="hero-steps" aria-hidden="true"><strong>9,840</strong> steps</span>
-        </div>
-        <figcaption>Oscar. Biotrek began with one question: how much exercise does he need?</figcaption>
-      </figure>
-      </div>
-    </section>
-  </div>
+<footer><div class="in"><p>The sensor and woven straps shown in 3D are a planned design. The working prototype is larger. The dogs’ numbers and the app screens are examples.</p><p>© <span id="year">2026</span> Biotrek. A project by Ksenia Gromyko, Moscow.<br><a href="professionals.html">For professionals (in Russian)</a></p></div></footer>
 
-  <!-- ================= ПОЧЕМУ ДВИЖЕНИЕ РЕШАЕТ ================= -->
-  <section class="soft" id="why">
-    <div class="wrap">
-      <h2>Activity adds years</h2>
-      <p class="lead">
-        Research shows that how long a dog lives depends directly on its weight
-        and activity. Here are the numbers.
-      </p>
-
-      <div class="stats">
-        <div class="stat">
-          <div class="big">−2.5 years</div>
-          <p>That is how much life excess weight can cost a dog. Researchers followed
-             more than 50,000 dogs of 12 breeds, and overweight dogs lived noticeably shorter lives.</p>
-          <a class="src" href="https://onlinelibrary.wiley.com/doi/full/10.1111/jvim.15367" target="_blank" rel="noopener">Salt et al., J Vet Intern Med, 2019</a>
-        </div>
-        <div class="stat">
-          <div class="big">+1.8 years</div>
-          <p>That is how much longer Labradors kept lean from puppyhood lived. In a well-known
-             14-year study, dogs on a restricted diet lived longer, and their chronic
-             diseases started about 2 years later.</p>
-          <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/11991408/" target="_blank" rel="noopener">Kealy et al., JAVMA, 2002</a>
-        </div>
-        <div class="stat">
-          <div class="big">59%</div>
-          <p>That is the share of pet dogs that are overweight, according to an annual
-             survey of veterinary clinics. Many owners do not notice it.</p>
-          <a class="src" href="https://www.petobesityprevention.org/" target="_blank" rel="noopener">Association for Pet Obesity Prevention, 2022</a>
-        </div>
-      </div>
-
-      <p class="lead" style="margin-top: 40px;">
-        “We walk enough” is a feeling, not a measurement. A lack of exercise builds
-        up quietly: extra weight, boredom, sore joints. And when a dog suddenly
-        moves less, that early sign of pain or illness is easy to dismiss as laziness.
-      </p>
-    </div>
-  </section>
-
-  <!-- ================= РЕШЕНИЕ =================
-       Слева пример отчёта из приложения (график рисуется прямо
-       в HTML тегом svg, без картинок), справа четыре функции списком. -->
-  <section id="solution">
-    <div class="wrap">
-      <h2>Biotrek turns care into numbers</h2>
-      <p class="lead">The wearable collects the data, and the app explains what it means.</p>
-
-      <div class="solution">
-        <figure class="report">
-          <div class="report-head">
-            <div>
-              <div class="report-title">Oscar, activity over 2 weeks</div>
-              <div class="report-sub">Active minutes per day</div>
-            </div>
-            <span class="report-tag">Sample report</span>
-          </div>
-          <svg class="chart" viewBox="0 0 560 248" role="img" aria-labelledby="chart-title chart-desc">
-            <title id="chart-title">Oscar’s activity over two weeks</title>
-            <desc id="chart-desc">For the first ten days activity is 92–118 minutes a day, within the 90–120 minute baseline. For the last four days it drops to 60–66 minutes, about 40% below usual.</desc>
-            <rect class="band" x="44" y="28.0" width="504" height="46.5" rx="4"/>
-            <line class="grid" x1="44" x2="548" y1="214.0" y2="214.0"/>
-            <text class="ax" x="36" y="218.0" text-anchor="end">0</text>
-            <line class="grid" x1="44" x2="548" y1="121.0" y2="121.0"/>
-            <text class="ax" x="36" y="125.0" text-anchor="end">60</text>
-            <line class="grid" x1="44" x2="548" y1="28.0" y2="28.0"/>
-            <text class="ax" x="36" y="32.0" text-anchor="end">120</text>
-            <rect class="bar" x="51.0" y="62.1" width="22" height="151.9" rx="4"><title>Day 1: 98 min</title></rect>
-            <rect class="bar" x="87.0" y="40.4" width="22" height="173.6" rx="4"><title>Day 2: 112 min</title></rect>
-            <rect class="bar" x="123.0" y="66.8" width="22" height="147.2" rx="4"><title>Day 3: 95 min</title></rect>
-            <rect class="bar" x="159.0" y="31.1" width="22" height="182.9" rx="4"><title>Day 4: 118 min</title></rect>
-            <rect class="bar" x="195.0" y="52.8" width="22" height="161.2" rx="4"><title>Day 5: 104 min</title></rect>
-            <rect class="bar" x="231.0" y="71.4" width="22" height="142.6" rx="4"><title>Day 6: 92 min</title></rect>
-            <rect class="bar" x="267.0" y="35.8" width="22" height="178.2" rx="4"><title>Day 7: 115 min</title></rect>
-            <rect class="bar" x="303.0" y="46.6" width="22" height="167.4" rx="4"><title>Day 8: 108 min</title></rect>
-            <rect class="bar" x="339.0" y="60.5" width="22" height="153.5" rx="4"><title>Day 9: 99 min</title></rect>
-            <rect class="bar" x="375.0" y="43.5" width="22" height="170.5" rx="4"><title>Day 10: 110 min</title></rect>
-            <rect class="bar low" x="411.0" y="111.7" width="22" height="102.3" rx="4"><title>Day 11: 66 min</title></rect>
-            <rect class="bar low" x="447.0" y="121.0" width="22" height="93.0" rx="4"><title>Day 12: 60 min</title></rect>
-            <rect class="bar low" x="483.0" y="113.2" width="22" height="100.8" rx="4"><title>Day 13: 65 min</title></rect>
-            <rect class="bar low" x="519.0" y="119.5" width="22" height="94.5" rx="4"><title>Day 14: 61 min</title></rect>
-            <line class="wk" x1="296.0" x2="296.0" y1="220" y2="238"/>
-            <text class="ax" x="170.0" y="236" text-anchor="middle">Week 1</text>
-            <text class="ax" x="422.0" y="236" text-anchor="middle">Week 2</text>
-            <text class="band-label" x="52" y="20.0">Oscar’s baseline: 90–120 min</text>
-            <path class="bracket" d="M408.0 104.2 V96.2 H544.0 V104.2"/>
-            <text class="drop" x="476.0" y="88.2" text-anchor="middle">−40%</text>
-          </svg>
-          <div class="report-alert">
-            <strong>Activity below baseline for 4 days in a row.</strong>
-            This can be an early sign of pain or illness. Consider showing the dog to a vet.
-          </div>
-          <figcaption class="report-note">Illustrative data. The baseline matches Oscar’s profile in the app below.</figcaption>
-        </figure>
-
-        <ol class="functions">
-          <li>
-            <h3>Counts</h3>
-            <p>Steps and movement, around the clock, with no effort from the owner.
-               Tells rest, walking and active play apart.</p>
-          </li>
-          <li>
-            <h3>Compares</h3>
-            <p>Not with a generic chart, but with your dog’s own baseline: age, breed
-               and usual routine. A Chihuahua and a Husky need different amounts.</p>
-          </li>
-          <li>
-            <h3>Warns</h3>
-            <p>Activity dropped by a third and is not recovering? The app suggests
-               seeing a vet before obvious symptoms appear.</p>
-          </li>
-          <li>
-            <h3>Shows</h3>
-            <p>The activity report can be shown to the vet at the appointment:
-               real numbers instead of “he seems to run less”.</p>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ПРОТОТИП =================
-       Тёмная секция: настоящие фото и видео смотрятся на ней ярче.
-       Крупно и сразу после описания продукта, потому что это главное
-       доказательство, что устройство существует. -->
-  <section class="dark" id="prototype">
-    <div class="wrap">
-      <span class="badge">Stage: working prototype, animal trials continue</span>
-      <h2>What Biotrek looks like</h2>
-      <p class="lead">
-        This is the sensor, and this is how Oscar wears it.
-      </p>
-
-      <div class="proto-oscar">
-        <figure class="proto-device">
-          <div class="device-stage">
-            <img src="prototip-final.webp" width="597" height="616" loading="lazy"
-                 alt="Final Biotrek prototype: a black plastic case with a switch on the side">
-          </div>
-          <figcaption>Closed case with a switch</figcaption>
-        </figure>
-        <figure>
-          <video src="oscar-beg.mp4" poster="poster-oscar-beg.jpg" controls preload="metadata" playsinline loop muted></video>
-          <figcaption>Oscar running with the sensor</figcaption>
-        </figure>
-        <figure>
-          <img src="oscar-datchik.jpg" width="720" height="960" loading="lazy"
-               alt="Oscar, a golden retriever, sitting on grass; the black Biotrek case is on top of his red collar, at the back of the neck">
-          <figcaption>The sensor sits on the collar, at the back of the neck</figcaption>
-        </figure>
-        <figure>
-          <img src="oscar-progulka.jpg" width="720" height="960" loading="lazy"
-               alt="Oscar sniffing grass on a walk, with the black Biotrek sensor on his collar">
-          <figcaption>An ordinary walk with the sensor</figcaption>
-        </figure>
-      </div>
-      <dl class="proto-specs proto-specs-final">
-        <div><dt>Case</dt><dd>Black, closed, with a switch, in a cover</dd></div>
-        <div><dt>Mount</dt><dd>On a collar or a harness</dd></div>
-        <div><dt>Power</dt><dd>Rechargeable battery with charge indicator</dd></div>
-        <div><dt>Phone connection</dt><dd>Bluetooth, iPhone and Android</dd></div>
-      </dl>
-
-    </div>
-  </section>
-
-  <!-- ================= ПРОДУКТ ================= -->
-  <section id="product">
-    <div class="wrap">
-      <h2>How Biotrek works</h2>
-      <p class="lead">
-        A sensor, an app on the phone and a clear report you can show
-        the vet. Nothing more.
-      </p>
-
-      <div class="product">
-        <figure class="placement">
-          <div class="placement-photo">
-            <img class="photo" src="oscar-na-oshejnike.jpg" width="1000" height="750" loading="lazy"
-                 alt="Oscar, a golden retriever, sitting with his back to the camera; the black Biotrek case is on his red collar, at the back of the neck">
-            <span class="pin" aria-hidden="true"></span>
-            <span class="pin-label" aria-hidden="true">Sensor on the collar</span>
-          </div>
-          <figcaption>
-            <a href="professionals.html#placement">Collar or harness: what the research says (in Russian) →</a>
-          </figcaption>
-        </figure>
-
-        <div>
-          <h3>What is ready</h3>
-          <ul class="specs">
-            <li>Prototype built in a compact case</li>
-            <li>Tested on 10 dogs of different breeds</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ПРИЛОЖЕНИЕ =================
-       Тёмная секция: экраны телефона смотрятся на ней как продукт.
-       Картинки отрисованы из макета приложения, данные условные. -->
-  <section class="dark" id="app">
-    <div class="wrap">
-      <span class="badge">Test app</span>
-      <h2>The app</h2>
-      <p class="app-sub">Data for the owner</p>
-      <p class="lead">
-        A test version of the app exists. These screens show its design. The example is Oscar,
-        a golden retriever: his baseline comes from the table below, group
-        “Large active breeds”. The numbers are illustrative.
-      </p>
-
-      <div class="app-final">
-        <div class="app-final-text">
-          <h3>Daily summary</h3>
-          <p>
-            Every day the app sends a notification and shows one picture. No charts to read:
-            Oscar’s mood shows at a glance whether he moved enough today.
-          </p>
-          <ul class="app-points">
-            <li><strong>Goal met.</strong> Oscar is happy and wags his tail, next to a streak of good days.</li>
-            <li><strong>Goal missed.</strong> Oscar lies sadly by the leash, and the app shows how many steps are missing and suggests a walk.</li>
-          </ul>
-        </div>
-        <figure class="phone-fig">
-          <div class="phone">
-            <a class="phone-zoom" href="app-itog-norma.webp" target="_blank" rel="noopener" aria-label="Open the screen in full size">
-              <img src="app-itog-norma.webp" width="780" height="1688" loading="lazy"
-                 alt="Daily summary screen (in Russian): cartoon Oscar sits happily, 14,300 steps, goal met">
-            </a>
-          </div>
-          <figcaption>Goal met</figcaption>
-        </figure>
-        <figure class="phone-fig">
-          <div class="phone">
-            <a class="phone-zoom" href="app-itog-malo.webp" target="_blank" rel="noopener" aria-label="Open the screen in full size">
-              <img src="app-itog-malo.webp" width="780" height="1688" loading="lazy"
-                 alt="Daily summary screen (in Russian): cartoon Oscar lies sadly under a warning sign, 6,200 of 12,000 steps, a “Let’s go for a walk” button">
-            </a>
-          </div>
-          <figcaption>Goal missed</figcaption>
-        </figure>
-      </div>
-
-      <p class="swipe-hint" aria-hidden="true">Swipe the screens →</p>
-      <div class="app-screens">
-        <figure class="phone-fig">
-          <div class="phone">
-            <a class="phone-zoom" href="app-segodnya.webp" target="_blank" rel="noopener" aria-label="Open the screen in full size">
-              <img src="app-segodnya.webp" width="780" height="1688" loading="lazy"
-                 alt="Today screen (in Russian): ring with 9,840 of 12,000 steps, active minutes, a “Less than usual” hint and steps by hour">
-            </a>
-          </div>
-          <figcaption>
-            <h3>Today</h3>
-            <p>Steps and active minutes for the day, a comparison with the usual routine and a hint if the dog moves less than usual.</p>
-          </figcaption>
-        </figure>
-        <figure class="phone-fig">
-          <div class="phone">
-            <a class="phone-zoom" href="app-istoriya.webp" target="_blank" rel="noopener" aria-label="Open the screen in full size">
-              <img src="app-istoriya.webp" width="780" height="1688" loading="lazy"
-                 alt="History screen (in Russian): steps by day of the week against a green baseline band, with an “Activity is dropping” warning">
-            </a>
-          </div>
-          <figcaption>
-            <h3>History</h3>
-            <p>The week against the breed baseline. If activity falls for several weeks in a row, the app suggests showing the chart to a vet.</p>
-          </figcaption>
-        </figure>
-        <figure class="phone-fig">
-          <div class="phone">
-            <a class="phone-zoom" href="app-profil.webp" target="_blank" rel="noopener" aria-label="Open the screen in full size">
-              <img src="app-profil.webp" width="780" height="1688" loading="lazy"
-                 alt="Profile screen (in Russian): Oscar, golden retriever, baseline 12,000–18,000 steps, sensor battery and a report for the vet">
-            </a>
-          </div>
-          <figcaption>
-            <h3>Dog profile</h3>
-            <p>Breed and its baseline, a custom goal set with the vet, sensor battery and a PDF report for the vet.</p>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= НОРМЫ АКТИВНОСТИ ================= -->
-  <section class="soft" id="norms">
-    <div class="wrap">
-      <h2>How much should a dog move?</h2>
-      <p class="lead">
-        Guidelines by breed group, compiled from veterinary recommendations and
-        checked by a veterinarian. Steps are approximate, for a healthy adult dog.
-      </p>
-
-      <table>
-        <thead>
-          <tr><th>Breed group</th><th>Examples</th><th>Activity per day</th><th>Approx. steps</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="phase" data-label="Breed group">Toy breeds</td>
-            <td data-label="Examples">Chihuahua, Yorkie, Toy Terrier</td>
-            <td data-label="Activity per day">30–60 minutes</td>
-            <td data-label="Approx. steps">4,000–6,000</td>
-          </tr>
-          <tr>
-            <td class="phase" data-label="Breed group">Small</td>
-            <td data-label="Examples">Dachshund, Shih Tzu, Jack Russell</td>
-            <td data-label="Activity per day">40–70 minutes</td>
-            <td data-label="Approx. steps">5,000–8,000</td>
-          </tr>
-          <tr>
-            <td class="phase" data-label="Breed group">Medium</td>
-            <td data-label="Examples">Beagle, Cocker Spaniel, Sheltie</td>
-            <td data-label="Activity per day">60–90 minutes</td>
-            <td data-label="Approx. steps">8,000–12,000</td>
-          </tr>
-          <tr>
-            <td class="phase" data-label="Breed group">Large active</td>
-            <td data-label="Examples">Labrador, Retriever, Shepherd, Husky</td>
-            <td data-label="Activity per day">90–120+ minutes</td>
-            <td data-label="Approx. steps">12,000–18,000</td>
-          </tr>
-          <tr>
-            <td class="phase" data-label="Breed group">Brachycephalic</td>
-            <td data-label="Examples">Pug, Bulldog, Pekingese</td>
-            <td data-label="Activity per day">30–45 minutes, in short sessions</td>
-            <td data-label="Approx. steps">4,000–6,000</td>
-          </tr>
-          <tr>
-            <td class="phase" data-label="Breed group">Senior dogs</td>
-            <td data-label="Examples">Any breed, 7+ years</td>
-            <td data-label="Activity per day">30–60 minutes, gentle</td>
-            <td data-label="Approx. steps">5,000–8,000</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="note">
-        <strong>Puppies are a special case.</strong> Growing joints suffer from both
-        too little and too much exercise. Vets suggest a simple rule: 5 minutes of
-        walking per month of age, twice a day. A four-month-old puppy needs about
-        20 minutes per walk. Steps are not counted for puppies.
-      </div>
-
-      <div class="note">
-        <strong>Important:</strong> these are guidelines, not a medical standard. How much
-        your dog needs depends on its health, temperament and conditions. That is why
-        Biotrek builds a <em>personal</em> profile instead of checking the dog against
-        a table. If in doubt, ask your vet.
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ОТЛИЧИЯ =================
-       Не карточками, а списком с крупными номерами: так блок
-       не похож на соседние и читается быстрее. -->
-  <section id="different">
-    <div class="wrap">
-      <h2>How Biotrek is different</h2>
-      <p class="lead">
-        GPS collars already exist. They answer the question “where is my dog?”
-        Biotrek answers a different one: “how is my dog doing?”
-      </p>
-      <ol class="features">
-        <li>
-          <h3>Health, not location</h3>
-          <p>Collars on the market today are mostly for finding a lost pet.
-             Biotrek is GPS-free and does something else: it follows how the dog
-             is doing day by day.</p>
-        </li>
-        <li>
-          <h3>A report for the vet</h3>
-          <p>The data can be saved and shown at the appointment, so the vet sees
-             how the dog moved over recent weeks, not only what the owner remembers.</p>
-        </li>
-        <li>
-          <h3>3,800 ₽, no subscription</h3>
-          <p>Expected price is 3,800 rubles. Biotrek counts steps with an
-             accelerometer instead of GPS, so it needs no mobile data plan and no monthly fee.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ================= О ПРОЕКТЕ ================= -->
-  <section id="about">
-    <div class="wrap">
-      <h2>Our team</h2>
-      <div class="about">
-        <ul class="perks team">
-          <li><strong>Ksenia Gromyko, founder.</strong> Student at Letovo School, Moscow.<br>
-            Product: came up with the idea, designed the case and mount, built the website.<br>
-            Research: ran market research on demand and potential, agreed activity norms with veterinarians, organized testing.<br>
-            Finance: set pricing, built a financial model for the first production batch.</li>
-          <li><strong>Engineer.</strong><br>
-            Hardware: board, motion sensor and battery.<br>
-            Software: firmware in Rust and the step-counting algorithm.<br>
-            Testing: field tests on 10 dogs.</li>
-          <li><strong>Veterinary advisor.</strong><br>
-            Norms: agreed activity norms by size, age and breed.</li>
-        </ul>
-        <p>The prototype was tested on 10 dogs of different breeds.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= КОНТАКТ =================
-       Слева зачем вступать, справа форма в белой карточке. -->
-  <section class="soft" id="contact">
-    <div class="wrap contact">
-      <div>
-        <h2>Be among the first to try Biotrek</h2>
-        <p class="lead">
-          We are building a pilot group of dog owners and veterinary clinics.
-        </p>
-        <ul class="perks">
-          <li>Get the device before anyone else</li>
-          <li>Help shape what it becomes</li>
-          <li>We reply within two days</li>
-          <li>Founder: Ksenia Gromyko, <a href="mailto:gromyko224@gmail.com">gromyko224@gmail.com</a></li>
-        </ul>
-      </div>
-
-      <div class="form-card">
-        <div id="form-status"></div>
-
-        <form id="lead-form" action="https://formspree.io/f/mljrwodj" method="POST">
-          <input type="hidden" name="_subject" value="New request from the Biotrek site (EN)">
-          <input type="text" name="_gotcha" style="display:none">
-          <label for="name">Name</label>
-          <input id="name" name="name" type="text" placeholder="Your name" required>
-
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" placeholder="you@example.com" required>
-
-          <label for="role">You are</label>
-          <select id="role" name="role">
-            <option>Dog owner</option>
-            <option>Veterinary clinic</option>
-            <option>Farm</option>
-            <option>Investor / partner</option>
-          </select>
-
-          <label for="msg">Message</label>
-          <textarea id="msg" name="msg" rows="4" placeholder="How many animals you have and what you want to track"></textarea>
-
-          <button class="btn" type="submit">Send request</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <div class="wrap">
-    <footer>
-      <div>© <span id="year">2026</span> Biotrek. A project by Ksenia Gromyko, Moscow.</div>
-      <div><a href="professionals.html">For professionals (in Russian)</a> · <a href="ru.html" lang="ru">Русский</a></div>
-    </footer>
-  </div>
-
-  <script src="script.js?v=20261128a"></script>
-
+<script src="js/app.js"></script>
+<script src="js/patterns.js"></script>
+<script src="js/collar3d.js"></script>
+<script src="js/site.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
