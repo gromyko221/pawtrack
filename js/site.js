@@ -87,11 +87,21 @@ else Promise.all([Collar3D(),document.fonts.load("600 40px Geologica").catch(()=
     st.renderer.render(st.scene,st.camera);
     /* text */
     const show=(s,a)=>{const e=$(s);e.style.opacity=a;e.style.visibility=a<.02?"hidden":"visible"};
-    show("#s-hero",1-ramp(p,.1,.4));stage.style.setProperty("--logo",1-ramp(p,.3,.6));show("#s-parts",ramp(p,.75,1.05)*(1-ramp(p,2.75,3.0)));show("#s-chart",ramp(p,3.1,3.4)*(1-ramp(p,4.5,4.75)));show("#s-alert",ramp(p,4.85,5.1)*(1-ramp(p,5.55,5.7)));show("#s-vet",ramp(p,5.7,5.9));
+    show("#s-hero",1-ramp(p,.1,.4));show("#s-parts",ramp(p,.75,1.05)*(1-ramp(p,2.75,3.0)));show("#s-chart",ramp(p,3.1,3.4)*(1-ramp(p,4.5,4.75)));show("#s-alert",ramp(p,4.85,5.1)*(1-ramp(p,5.55,5.7)));show("#s-vet",ramp(p,5.7,5.9));
         /* phone: here at the start, away for the hardware, back for the message */
     const gone=ramp(p,.12,.7)*(1-ramp(p,4.6,5.15)),ph=$("#phone");ph.style.transform=`translateY(${gone*H*1.15}px)`;ph.style.visibility=gone>.98?"hidden":"visible";
     if(small)ph.style.opacity=p<4.4?0:1;
     const now=p<2?"today":p<5.6?"lock":"vet";if(now!==phase){phase=now;app({view:now,upto:now==="today"?10:14})}
+    /* the "3D concept" note keeps next to the sensor */
+    const note=$(".concept"),nh=note.offsetHeight,nw=note.offsetWidth;
+    if(small){
+      let y=lerp(H-188-nh,H*.8,ramp(p,.3,1));y=lerp(y,H*.69,ramp(p,2.95,3.4));y=lerp(y,ph.offsetTop-nh-16,ramp(p,4.5,5));
+      note.style.bottom=H-nh-y+"px";
+    }else{
+      const side=ramp(p,2.95,3.6),pad=$("#s-hero nav").offsetLeft;                       /* left of it at first, then above it */
+      sn.group.localToWorld(v.set(0,1.75,0)).project(st.camera);
+      note.style.left=lerp(pad,Math.min(W-pad-nw,(v.x+1)/2*W-nw/2),side)+"px";note.style.bottom=lerp(138,H-(1-v.y)/2*H+16,side)+"px";
+    }
     /* labels on the parts */
     tags.forEach((t,i)=>{
       const k=t.dataset.part,a=ramp(p,1.75+i*.08,2.0+i*.08)*(1-ramp(p,2.75,2.95));t.style.opacity=a;if(a<.01)return;

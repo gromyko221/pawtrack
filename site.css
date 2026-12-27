@@ -15,17 +15,17 @@ h3{font-weight:600;font-size:25px;letter-spacing:-.015em;line-height:1.15}
 
 /* ---- the shot ---- */
 .run{height:740vh}
-.stage{--bar:0px;--bg:#dd4f46;--fg:#fff8ec;position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--bg);color:var(--fg)}
+.stage{--bg:#dd4f46;--fg:#fff8ec;position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--bg);color:var(--fg)}
 #c{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;opacity:0;transition:opacity .5s}.ready #c{opacity:1}
 .sc{position:absolute;inset:0;pointer-events:none}.sc:not(#s-hero){visibility:hidden}  /* scenes wait for the script, or they pile up on load */
 .sc a,.sc button{pointer-events:auto}
-/* on screen whenever the 3D model is: beside the logo, or a strip across the top on narrow screens */
-.concept{position:absolute;z-index:4;top:22px;left:calc(var(--pad) + 124px*var(--logo,1));background:var(--gold);color:var(--navy);border-radius:4px;padding:7px 14px 9px;font-size:18px;font-weight:600;line-height:1.2;white-space:nowrap}
-.concept a{font-weight:500;margin-left:5px}
-nav{position:absolute;inset:calc(24px + var(--bar)) var(--pad) auto;display:flex;align-items:baseline;gap:34px;font-weight:500}
+/* stays beside the 3D sensor in every scene; js/site.js moves it, this is the starting place */
+.concept{position:absolute;z-index:4;left:var(--pad);bottom:138px;width:182px;background:var(--gold);color:var(--navy);border-radius:4px;padding:9px 13px 11px;font-size:17px;font-weight:600;line-height:1.2}
+.concept a{font-weight:500;white-space:nowrap}
+nav{position:absolute;inset:24px var(--pad) auto;display:flex;align-items:baseline;gap:34px;font-weight:500}
 nav b{font-weight:600;font-size:28px;letter-spacing:-.035em;margin-right:auto}
 nav a{text-decoration:none}nav a:hover{text-decoration:underline}
-#s-hero h1{position:absolute;left:calc(var(--pad) - .03em);top:calc(clamp(78px,11.5vh,116px) + var(--bar));font-size:clamp(50px,min(8.7vw,15.5vh),156px);text-wrap:initial}
+#s-hero h1{position:absolute;left:calc(var(--pad) - .03em);top:clamp(78px,11.5vh,116px);font-size:clamp(50px,min(8.7vw,15.5vh),156px);text-wrap:initial}
 .pick{position:absolute;left:var(--pad);bottom:34px;display:flex;gap:24px}
 .pick button{font-size:19px;font-weight:500;line-height:1.2;border-bottom:3px solid transparent;padding-bottom:6px}
 .pick button:hover{border-color:color-mix(in srgb,currentColor 40%,transparent)}.pick [aria-pressed=true]{border-color:currentColor!important}
@@ -33,8 +33,8 @@ nav a{text-decoration:none}nav a:hover{text-decoration:underline}
 .what{position:absolute;left:51.5vw;bottom:34px;width:19.5vw;font-size:min(20px,1.4vw);line-height:1.32}
 .what a{font-weight:500}
 #phone{position:absolute;right:var(--pad);bottom:34px;width:min(23.5vw,40vh)}
-.sc h2{--h:clamp(38px,min(6.3vw,10.4vh),104px);font-size:var(--h);position:absolute;left:calc(var(--pad) - .03em);top:calc(clamp(70px,11vh,112px) + var(--bar))}
-.sc h2+p{position:absolute;left:var(--pad);top:calc(clamp(70px,11vh,112px) + var(--bar) + 2.15*clamp(38px,min(6.3vw,10.4vh),104px));font-size:clamp(20px,1.75vw,27px);line-height:1.34;width:23em;max-width:calc(100vw - 2*var(--pad))}
+.sc h2{--h:clamp(38px,min(6.3vw,10.4vh),104px);font-size:var(--h);position:absolute;left:calc(var(--pad) - .03em);top:clamp(70px,11vh,112px)}
+.sc h2+p{position:absolute;left:var(--pad);top:calc(clamp(70px,11vh,112px) + 2.15*clamp(38px,min(6.3vw,10.4vh),104px));font-size:clamp(20px,1.75vw,27px);line-height:1.34;width:23em;max-width:calc(100vw - 2*var(--pad))}
 #s-parts{color:#fff}#s-parts h2{font-size:clamp(38px,min(5vw,8vh),82px);width:min-content;white-space:nowrap}
 #s-chart,#s-alert,#s-vet{color:var(--navy)}
 .tag{position:absolute;left:0;top:0;width:250px;font-size:18px;line-height:1.32;color:#a9adb3;opacity:0;pointer-events:none}
@@ -97,17 +97,16 @@ footer{background:var(--navy);color:var(--milk);padding:44px 0 48px;font-size:17
 ::view-transition-old(root){animation:leave .55s cubic-bezier(.6,0,.15,1) both}::view-transition-new(root){animation:arrive .55s cubic-bezier(.6,0,.15,1) both}
 @keyframes leave{to{transform:translateY(-22%);filter:brightness(.7)}}@keyframes arrive{from{transform:translateY(100%)}}
 
-@media(max-width:1100px){
-  .stage{--bar:32px}.concept{top:0;left:0;right:0;border-radius:0;text-align:center;padding:6px 8px 8px;font-size:clamp(13.5px,3.75vw,18px)}
-}
+@media(min-width:761px) and (max-aspect-ratio:1/1){.concept{width:max-content;white-space:nowrap}}
 @media(max-width:760px){
+  .concept{left:50%;bottom:188px;translate:-50% 0;width:max-content;max-width:calc(100vw - 2*var(--pad));font-size:15px;padding:6px 12px 8px;text-align:center}
   body{font-size:18px}
   nav{gap:20px}nav a:not(.k){display:none}
-  #s-hero h1{font-size:14.6vw;top:calc(76px + var(--bar))}
+  #s-hero h1{font-size:14.6vw;top:82px}
   .pick{gap:14px;bottom:118px;right:0;overflow-x:auto;padding-right:var(--pad)}.pick canvas{width:66px;height:23px}.pick button{font-size:16px}
   .what{left:var(--pad);right:var(--pad);width:auto;bottom:22px;font-size:17px}
-  #phone{width:min(56vw,33svh);right:calc(50% - min(28vw,16.5svh));bottom:20px}
-  .sc h2{top:calc(70px + var(--bar));font-size:11.4vw}.sc h2+p{top:calc(70px + var(--bar) + 24.5vw);font-size:18px}
+  #phone{width:min(56vw,25svh);right:calc(50% - min(28vw,12.5svh));bottom:20px}
+  .sc h2{top:74px;font-size:11.4vw}.sc h2+p{top:calc(74px + 24.5vw);font-size:18px}
   .tag{width:auto;font-size:0}.tag b{font-size:18px;white-space:nowrap}
   .real{grid-template-columns:1fr}.real{min-height:0}.real video{grid-row:auto;min-height:0;height:100vw}.real .t{padding:64px var(--pad)}.real figure{height:50vw}
   .research,.much,.price,.team{padding:76px 0}
