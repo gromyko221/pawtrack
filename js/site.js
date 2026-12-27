@@ -87,7 +87,7 @@ else Promise.all([Collar3D(),document.fonts.load("600 40px Geologica").catch(()=
     st.renderer.render(st.scene,st.camera);
     /* text */
     const show=(s,a)=>{const e=$(s);e.style.opacity=a;e.style.visibility=a<.02?"hidden":"visible"};
-    show("#s-hero",1-ramp(p,.1,.4));show("#s-parts",ramp(p,.75,1.05)*(1-ramp(p,2.75,3.0)));show("#s-chart",ramp(p,3.1,3.4)*(1-ramp(p,4.5,4.75)));show("#s-alert",ramp(p,4.85,5.1)*(1-ramp(p,5.55,5.7)));show("#s-vet",ramp(p,5.7,5.9));
+    show("#s-hero",1-ramp(p,.1,.4));stage.style.setProperty("--logo",1-ramp(p,.3,.6));show("#s-parts",ramp(p,.75,1.05)*(1-ramp(p,2.75,3.0)));show("#s-chart",ramp(p,3.1,3.4)*(1-ramp(p,4.5,4.75)));show("#s-alert",ramp(p,4.85,5.1)*(1-ramp(p,5.55,5.7)));show("#s-vet",ramp(p,5.7,5.9));
         /* phone: here at the start, away for the hardware, back for the message */
     const gone=ramp(p,.12,.7)*(1-ramp(p,4.6,5.15)),ph=$("#phone");ph.style.transform=`translateY(${gone*H*1.15}px)`;ph.style.visibility=gone>.98?"hidden":"visible";
     if(small)ph.style.opacity=p<4.4?0:1;
